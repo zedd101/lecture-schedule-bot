@@ -1,0 +1,9 @@
+[project]
+name = "lecture-schedule-bot"
+version = "0.1.0"
+description = "강의 일정 크로스체크·사전 준비 알림 (Calendar+Gmail+Sheet → Slack)"
+requires-python = ">=3.12"
+dependencies = [
+    "google-api-python-client>=2.198.0",
+    "google-auth-oauthlib>=1.4.0",
+]

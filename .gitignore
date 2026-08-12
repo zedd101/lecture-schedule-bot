@@ -1,0 +1,24 @@
+# 시크릿
+.env
+.env.local
+secrets/
+
+# 수집 데이터·로그 (개인 일정·메일 내용 포함 — 커밋 금지)
+data/*.json
+data/logs/
+data/last_run.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# graphify — 로컬 비용 기록만 제외, 그래프 산출물은 커밋
+graphify-out/cost.json
+graphify-out/cache/
+
+# macOS 잔여물
+.DS_Store
+
+# 거래처 별칭 테이블 (기업명 포함 — 커밋 금지)
+data/aliases.json

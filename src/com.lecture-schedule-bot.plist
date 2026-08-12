@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  lecture-schedule-bot launchd 등록:
+    cp src/com.lecture-schedule-bot.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.lecture-schedule-bot.plist
+  해제:
+    launchctl unload ~/Library/LaunchAgents/com.lecture-schedule-bot.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.lecture-schedule-bot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>~/lecture-schedule-bot/src/run-schedule-check.sh</string>
+    </array>
+
+    <!-- 매일 07:30 KST -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+
+    <!-- 잠자기 등으로 놓친 실행을 로그인 시 보충 (스크립트의 당일 마커가 중복 방지) -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>~/lecture-schedule-bot/data/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>~/lecture-schedule-bot/data/logs/launchd.err.log</string>
+</dict>
+</plist>
